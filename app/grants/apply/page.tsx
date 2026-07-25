@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import grants from "@/data/grants.json";
 import { PageHero } from "@/app/components/PageHero";
-import { GrantInquiryForm } from "../components/GrantInquiryForm";
 import { GrantSectionNav } from "../components/GrantSectionNav";
 
 export const metadata: Metadata = {
-  title: "Grant Application",
+  title: "Individual Assistance Application",
   description:
-    "Submit a secure organizational grant application to the Moayed Family Foundation."
+    "Apply for a Moayed Family Foundation individual assistance award through the official application form."
 };
 
 export default function GrantApplicationPage() {
@@ -15,38 +14,47 @@ export default function GrantApplicationPage() {
     <>
       <GrantSectionNav />
       <PageHero
-        eyebrow="Secure grant application"
-        title="Make a clear, complete case for your work."
-        intro="Tell the Foundation about your organization, the community need, how grant funds would be used, the outcomes you intend to achieve, and the timeline for delivering the work."
+        eyebrow="Individual assistance application"
+        title="Tell us what support would help you move forward."
+        intro="The application asks about your circumstances, the amount you are requesting, how you intend to use the funds, who would benefit, and the timeframe for your need."
       />
       <section className="content-section content-section-white">
-        <div className="section-shell application-intro">
-          <div>
-            <p className="section-label">Before submitting</p>
-            <h2>{grants.programStatus}</h2>
-          </div>
-          <p>{grants.notice}</p>
-        </div>
-      </section>
-      <section className="content-section">
         <div className="section-shell application-layout">
           <aside className="application-aside">
-            <p className="section-label">What you will need</p>
+            <p className="section-label">What to prepare</p>
             <ul>
-              <li>Organization and nonprofit-status information</li>
-              <li>Primary contact details</li>
-              <li>Requested amount and total project budget</li>
-              <li>A specific explanation of how grant funds would be used</li>
-              <li>Intended outcomes and how progress will be measured</li>
-              <li>Population, location, and project timeline</li>
-              <li>Optional PDF or Word supporting documents</li>
+              {grants.requiredMaterials.map((material) => (
+                <li key={material}>{material}</li>
+              ))}
             </ul>
             <p>
-              Your answers are sent directly to private server-side storage.
-              They are not saved in your browser.
+              Applications are for individuals only. Do not submit on behalf
+              of an organization, nonprofit, company, or business.
             </p>
           </aside>
-          <GrantInquiryForm />
+          <div className="grant-status-panel">
+            <span className="mini-label">Official application</span>
+            <h2>Moayed Family Foundation Assistance Application</h2>
+            <p>
+              The official application is hosted in Google Forms and opens in
+              a new tab. Please provide only the information requested and do
+              not include unnecessary sensitive information.
+            </p>
+            <a
+              className="button button-primary"
+              href={grants.applicationUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Start application
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p className="submission-note">
+              Submission does not guarantee eligibility, review, or funding.
+              Recipients are selected after applications are reviewed for the
+              award cycle.
+            </p>
+          </div>
         </div>
       </section>
     </>

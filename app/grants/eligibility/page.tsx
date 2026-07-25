@@ -4,9 +4,9 @@ import { EligibilityQuestionnaire } from "../components/EligibilityQuestionnaire
 import { GrantSectionNav } from "../components/GrantSectionNav";
 
 export const metadata: Metadata = {
-  title: "Grant Eligibility Questionnaire",
+  title: "Individual Award Eligibility Questionnaire",
   description:
-    "Use the Moayed Family Foundation grant eligibility questionnaire to check initial alignment before submitting an organizational grant application."
+    "Use the Moayed Family Foundation questionnaire to check initial alignment before submitting an individual assistance application."
 };
 
 export default function GrantEligibilityPage() {
@@ -14,9 +14,9 @@ export default function GrantEligibilityPage() {
     <>
       <GrantSectionNav />
       <PageHero
-        eyebrow="Grant eligibility questionnaire"
-        title="See whether your project appears aligned."
-        intro="Answer six short questions about nonprofit status, geography, program category, request amount, population served, and project timing."
+        eyebrow="Individual award eligibility"
+        title="See whether your request appears aligned."
+        intro="Answer six short questions about who is applying, your connection to the community served, location, intended use, request amount, and timing."
       />
       <section className="content-section content-section-white">
         <div className="section-shell questionnaire-layout">
@@ -25,8 +25,8 @@ export default function GrantEligibilityPage() {
             <h2>A useful first screen, not a funding decision.</h2>
             <p>
               The questionnaire compares your answers with the Foundation&apos;s
-              current planning framework. It does not save or transmit your
-              answers.
+              current individual award framework. It does not save or transmit
+              your answers.
             </p>
           </aside>
           <EligibilityQuestionnaire />

@@ -1,52 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import grants from "@/data/grants.json";
 import { GrantSectionNav } from "../../components/GrantSectionNav";
 
 export const metadata: Metadata = {
-  title: "Application Received",
+  title: "Application System Updated",
   robots: { index: false, follow: false }
 };
 
-export default async function GrantConfirmationPage({
-  searchParams
-}: {
-  searchParams: Promise<{ reference?: string }>;
-}) {
-  const { reference } = await searchParams;
-  const safeReference =
-    reference && /^MFF-\d{4}-[A-Z0-9]{6}$/.test(reference)
-      ? reference
-      : null;
-
+export default function GrantConfirmationPage() {
   return (
     <>
       <GrantSectionNav />
       <section className="confirmation-page">
         <div className="section-shell confirmation-card">
-          <span className="confirmation-mark" aria-hidden="true">
-            ✓
-          </span>
-          <p className="eyebrow">Application received</p>
-          <h1>Thank you for introducing your work.</h1>
+          <p className="eyebrow">Application system updated</p>
+          <h1>Individual applications now use the official Google Form.</h1>
           <p>
-            The grant application was submitted to the Foundation&apos;s private
-            review system. Keep the reference below for your records.
-          </p>
-          <div className="confirmation-reference">
-            <span>Reference</span>
-            <strong>{safeReference ?? "Provided after a valid submission"}</strong>
-          </div>
-          <p className="submission-note">
-            Receipt is not a guarantee of eligibility, review, or funding. The
-            Foundation may contact the primary contact if more information is
-            needed.
+            The Foundation no longer accepts applications through the previous
+            website form. Use the official individual assistance application
+            for the current award cycle.
           </p>
           <div className="button-row">
-            <Link className="button button-primary" href="/grants">
-              Return to grant overview
-            </Link>
-            <Link className="button button-quiet" href="/">
-              Foundation home
+            <a
+              className="button button-primary"
+              href={grants.applicationUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Start application
+            </a>
+            <Link className="button button-quiet" href="/grants">
+              Return to award overview
             </Link>
           </div>
         </div>

@@ -77,17 +77,20 @@ test("grant experience renders its key public paths and notices", async () => {
   ]);
 
   assert.match(overview, /Start application/i);
-  assert.match(overview, /Applications accepted for preliminary review/i);
+  assert.match(overview, /Individual applications are open/i);
+  assert.match(overview, /forms\.gle\/jQcQQK9cuYSJDhFs6/i);
   assert.match(overview, /Application deadlines/i);
-  assert.match(recipients, /Every documented recipient and award/i);
-  assert.match(recipients, /Aysel Samadova/i);
-  assert.match(recipients, /Mushvig Mammadov/i);
+  assert.match(recipients, /Every documented award, with names abbreviated/i);
+  assert.match(recipients, /Aysel S\./i);
+  assert.match(recipients, /Mushvig M\./i);
+  assert.doesNotMatch(recipients, /Aysel Samadova/i);
+  assert.doesNotMatch(recipients, /Mushvig Mammadov/i);
   assert.match(recipients, /Legal assistance/i);
   assert.match(recipients, /\$2,500/i);
   assert.doesNotMatch(recipients, /Direct assistance/i);
 });
 
-test("grant data and private submission services are configured separately", async () => {
+test("grant data, retired submission route, and recipient privacy are configured", async () => {
   const [hostingText, routeSource, directorySource, recipientsText] =
     await Promise.all([
       readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
@@ -109,9 +112,9 @@ test("grant data and private submission services are configured separately", asy
   const recipientRecords = JSON.parse(recipientsText);
   assert.equal(hosting.d1, "DB");
   assert.equal(hosting.r2, "GRANT_UPLOADS");
-  assert.match(routeSource, /GRANT_UPLOADS\.put/);
-  assert.match(routeSource, /submission_rate_limits/);
-  assert.match(routeSource, /faxNumber/);
+  assert.match(routeSource, /status:\s*410/);
+  assert.match(routeSource, /applicationUrl/);
+  assert.doesNotMatch(routeSource, /GRANT_UPLOADS\.put/);
   assert.match(directorySource, /@\/data\/recipients\.json/);
   assert.equal(recipientRecords.length, 24);
   assert.equal(
@@ -130,6 +133,8 @@ test("grant data and private submission services are configured separately", asy
   );
 
   for (const record of recipientRecords) {
+    assert.match(record.displayName, /^[^\s]+\s[A-Z]\.$/);
+    assert.equal(Object.hasOwn(record, "recipientName"), false);
     for (const sensitiveField of [
       "ssn",
       "address",
@@ -150,4 +155,5 @@ test("grant data and private submission services are configured separately", asy
     recipientsText,
     /"ssn"|"address"|"phone"|"dateOfBirth"|"immigrationStatus"|"maritalStatus"/i,
   );
+  assert.doesNotMatch(recipientsText, /Aysel Samadova|Mushvig Mammadov/i);
 });

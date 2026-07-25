@@ -62,11 +62,11 @@ function calendarHref(deadline: Deadline) {
     String(end.getDate()).padStart(2, "0")
   ].join("");
   const description =
-    "Moayed Family Foundation organizational grant application window.";
+    "Moayed Family Foundation individual assistance award application window.";
   const content = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Moayed Family Foundation//Grant Calendar//EN",
+    "PRODID:-//Moayed Family Foundation//Award Calendar//EN",
     "BEGIN:VEVENT",
     `UID:${deadline.id}@moayedfamilyfoundation.org`,
     `DTSTART;VALUE=DATE:${toCalendarDate(deadline.applicationOpen)}`,

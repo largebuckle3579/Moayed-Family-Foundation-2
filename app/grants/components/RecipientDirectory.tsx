@@ -29,7 +29,7 @@ export function RecipientDirectory() {
   const filtered = recipients.filter((entry) => {
     const query = search.trim().toLowerCase();
     const searchable = [
-      entry.recipientName,
+      entry.displayName,
       ...entry.assistance.flatMap((item) => [
         item.type,
         item.period,
@@ -123,7 +123,7 @@ export function RecipientDirectory() {
                   {entry.assistance.length === 1 ? "award" : "awards"}
                 </span>
               </div>
-              <h2>{entry.recipientName}</h2>
+              <h2>{entry.displayName}</h2>
               <p className="recipient-total">
                 <span>Total received</span>
                 <strong>{currency.format(entry.totalAmount)}</strong>

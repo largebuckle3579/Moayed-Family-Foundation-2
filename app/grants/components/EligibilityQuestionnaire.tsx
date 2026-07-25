@@ -5,21 +5,21 @@ import Link from "next/link";
 import grants from "@/data/grants.json";
 
 type Answers = {
-  nonprofitStatus: string;
+  applicantType: string;
+  communityConnection: string;
   geography: string;
   category: string;
   amount: string;
-  targetPopulation: string;
   startDate: string;
   endDate: string;
 };
 
 const initialAnswers: Answers = {
-  nonprofitStatus: "",
+  applicantType: "",
+  communityConnection: "",
   geography: "",
   category: "",
   amount: "",
-  targetPopulation: "",
   startDate: "",
   endDate: ""
 };
@@ -70,55 +70,84 @@ export function EligibilityQuestionnaire() {
     if (Object.keys(nextErrors).length > 0) return;
 
     const reasons: string[] = [];
-    if (
-      !["501c3", "fiscal-sponsor"].includes(answers.nonprofitStatus)
-    ) {
+    if (answers.applicantType !== "individual") {
       reasons.push(
-        "The current framework requires 501(c)(3) status or an eligible nonprofit fiscal sponsor."
+        "This award program accepts applications from individuals only, not organizations, nonprofits, companies, or businesses."
+      );
+    }
+    if (answers.communityConnection !== "yes") {
+      reasons.push(
+        "The current program is intended for refugees, immigrants, and their immediate family members."
       );
     }
     if (answers.geography !== "bay-area") {
       reasons.push(
-        "The current framework prioritizes projects serving the San Francisco Bay Area."
-      );
-    }
-    if (answers.targetPopulation !== "yes") {
-      reasons.push(
-        "The proposed work should primarily serve refugee or immigrant families."
-      );
-    }
-    if (answers.category === "other") {
-      reasons.push(
-        "The selected program category is outside the currently published priorities and may need clarification."
+        "Applicants in the San Francisco Bay Area receive geographic priority, although other locations may be considered."
       );
     }
 
-    setResult({ aligned: reasons.length === 0, reasons });
+    setResult({
+      aligned:
+        answers.applicantType === "individual" &&
+        answers.communityConnection === "yes",
+      reasons
+    });
     requestAnimationFrame(() => resultRef.current?.focus());
   }
 
   return (
     <form className="questionnaire-form" onSubmit={handleSubmit} noValidate>
-      <fieldset aria-invalid={Boolean(errors.nonprofitStatus)}>
-        <legend>1. What is your organization&apos;s nonprofit status?</legend>
+      <fieldset aria-invalid={Boolean(errors.applicantType)}>
+        <legend>1. Who are you applying for?</legend>
         <div className="radio-grid">
           {[
-            ["501c3", "IRS-recognized 501(c)(3) public charity"],
-            ["fiscal-sponsor", "Applying through a nonprofit fiscal sponsor"],
-            ["pending", "IRS application pending"],
-            ["none", "No nonprofit status or fiscal sponsor"]
+            ["individual", "Myself or my immediate family"],
+            ["organization", "An organization or nonprofit"],
+            ["business", "A company or business"]
           ].map(([value, label]) => (
             <label key={value}>
               <input
                 type="radio"
-                name="nonprofitStatus"
+                name="applicantType"
                 value={value}
-                checked={answers.nonprofitStatus === value}
+                checked={answers.applicantType === value}
                 onChange={(event) =>
-                  update("nonprofitStatus", event.target.value)
+                  update("applicantType", event.target.value)
                 }
                 aria-describedby={
-                  errors.nonprofitStatus ? "nonprofitStatus-error" : undefined
+                  errors.applicantType ? "applicantType-error" : undefined
+                }
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+        <FieldError id="applicantType-error" message={errors.applicantType} />
+      </fieldset>
+
+      <fieldset aria-invalid={Boolean(errors.communityConnection)}>
+        <legend>
+          2. Are you a refugee, immigrant, or immediate family member of one?
+        </legend>
+        <div className="radio-grid radio-grid-compact">
+          {[
+            ["yes", "Yes"],
+            ["no", "No"],
+            ["unsure", "I am not sure"]
+          ].map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="communityConnection"
+                value={value}
+                checked={answers.communityConnection === value}
+                onChange={(event) =>
+                  update("communityConnection", event.target.value)
+                }
+                aria-describedby={
+                  errors.communityConnection
+                    ? "communityConnection-error"
+                    : undefined
                 }
               />
               <span>{label}</span>
@@ -126,18 +155,18 @@ export function EligibilityQuestionnaire() {
           ))}
         </div>
         <FieldError
-          id="nonprofitStatus-error"
-          message={errors.nonprofitStatus}
+          id="communityConnection-error"
+          message={errors.communityConnection}
         />
       </fieldset>
 
       <fieldset aria-invalid={Boolean(errors.geography)}>
-        <legend>2. Where will the proposed project primarily operate?</legend>
+        <legend>3. Where do you currently live?</legend>
         <div className="radio-grid">
           {[
             ["bay-area", "San Francisco Bay Area"],
             ["california", "Elsewhere in California"],
-            ["national", "Multiple states or nationwide"],
+            ["national", "Elsewhere in the United States"],
             ["international", "Outside the United States"]
           ].map(([value, label]) => (
             <label key={value}>
@@ -160,7 +189,7 @@ export function EligibilityQuestionnaire() {
 
       <div className="form-field">
         <label htmlFor="questionnaire-category">
-          3. Which funding priority best matches the project?
+          4. What would the assistance primarily support?
         </label>
         <select
           id="questionnaire-category"
@@ -175,14 +204,13 @@ export function EligibilityQuestionnaire() {
               {priority.label}
             </option>
           ))}
-          <option value="other">Another charitable program area</option>
         </select>
         <FieldError id="category-error" message={errors.category} />
       </div>
 
       <div className="form-field">
         <label htmlFor="questionnaire-amount">
-          4. What amount do you expect to request?
+          5. What amount do you expect to request?
         </label>
         <div className="currency-field">
           <span aria-hidden="true">$</span>
@@ -199,49 +227,15 @@ export function EligibilityQuestionnaire() {
           />
         </div>
         <span className="field-help" id="amount-help">
-          No published minimum or maximum is currently available.
+          Request the actual amount needed and explain its intended use in the
+          application.
         </span>
         <FieldError id="amount-error" message={errors.amount} />
       </div>
 
-      <fieldset aria-invalid={Boolean(errors.targetPopulation)}>
-        <legend>
-          5. Will the project primarily serve refugee or immigrant families?
-        </legend>
-        <div className="radio-grid radio-grid-compact">
-          {[
-            ["yes", "Yes"],
-            ["partly", "Partly"],
-            ["no", "No"]
-          ].map(([value, label]) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="targetPopulation"
-                value={value}
-                checked={answers.targetPopulation === value}
-                onChange={(event) =>
-                  update("targetPopulation", event.target.value)
-                }
-                aria-describedby={
-                  errors.targetPopulation
-                    ? "targetPopulation-error"
-                    : undefined
-                }
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-        <FieldError
-          id="targetPopulation-error"
-          message={errors.targetPopulation}
-        />
-      </fieldset>
-
       <div className="date-field-grid">
         <div className="form-field">
-          <label htmlFor="questionnaire-start">6. Project start date</label>
+          <label htmlFor="questionnaire-start">6. When would support begin?</label>
           <input
             id="questionnaire-start"
             type="date"
@@ -258,7 +252,7 @@ export function EligibilityQuestionnaire() {
           />
         </div>
         <div className="form-field">
-          <label htmlFor="questionnaire-end">Project end date</label>
+          <label htmlFor="questionnaire-end">When would the funds be used?</label>
           <input
             id="questionnaire-end"
             type="date"
@@ -293,13 +287,13 @@ export function EligibilityQuestionnaire() {
           <span className="mini-label">Questionnaire result</span>
           <h2>
             {result.aligned
-              ? "Your organization appears aligned."
-              : "The project may need further review."}
+              ? "You appear aligned to apply."
+              : "Your answers may need further review."}
           </h2>
           {result.aligned ? (
             <p>
-              Based on these answers, the organization appears eligible to
-              submit an application under the current framework.
+              Based on these answers, you appear aligned to submit an
+              individual assistance application for the next award cycle.
             </p>
           ) : (
             <>
@@ -316,9 +310,14 @@ export function EligibilityQuestionnaire() {
             guarantee of eligibility, review, or funding.
           </p>
           <div className="button-row">
-            <Link className="button button-primary" href="/grants/apply">
+            <a
+              className="button button-primary"
+              href={grants.applicationUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               Start application
-            </Link>
+            </a>
             <Link className="button button-quiet" href="/contact">
               Ask a question
             </Link>

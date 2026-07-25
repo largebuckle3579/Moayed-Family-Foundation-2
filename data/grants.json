@@ -1,132 +1,125 @@
 {
-  "programName": "Moayed Family Foundation Organizational Grants",
-  "programStatus": "Applications accepted for preliminary review",
+  "programName": "Moayed Family Foundation Individual Assistance Awards",
+  "programStatus": "Individual applications are open for the next award cycle",
   "lastUpdated": "2026-07-25",
-  "notice": "Eligible nonprofit organizations and fiscally sponsored projects may submit a grant application for preliminary review. Applications should clearly explain the community need, proposed work, intended use of funds, measurable outcomes, budget, and timeline. Submission does not guarantee review or funding, and award timing depends on mission alignment and available funds.",
-  "serviceArea": "San Francisco Bay Area",
-  "targetPopulation": "Refugee and immigrant families",
+  "applicationUrl": "https://forms.gle/jQcQQK9cuYSJDhFs6",
+  "notice": "This program is for individuals—not organizations, companies, or nonprofit entities. Applicants should explain their circumstances, the amount requested, how the funds would be used, and how the assistance could help them move toward greater stability or opportunity. Applications are reviewed together for each award cycle, and submission does not guarantee funding.",
+  "serviceArea": "San Francisco Bay Area, with other locations considered",
+  "targetPopulation": "Refugees, immigrants, and their immediate family members",
   "eligibilityRequirements": [
-    "Be recognized by the IRS as a 501(c)(3) public charity, or apply through an eligible nonprofit fiscal sponsor.",
-    "Propose work serving refugee or immigrant families, with a primary emphasis on the San Francisco Bay Area.",
-    "Request support for a charitable program aligned with at least one published funding priority.",
-    "Provide complete organizational, project, budget, timeline, and contact information.",
-    "Agree to use any award for the approved charitable purpose and provide reasonable progress information."
+    "Apply as an individual seeking assistance for yourself or your immediate family—not on behalf of an organization, company, or business.",
+    "Be a refugee, immigrant, or immediate family member experiencing a documented financial need.",
+    "Request support that aligns with at least one of the Foundation's published funding priorities.",
+    "Provide a complete application with the amount requested, intended use of funds, relevant timeframe, and a clear explanation of your circumstances.",
+    "Agree to use any award only for the approved purpose and provide reasonable verification if requested."
   ],
   "fundingPriorities": [
     {
       "id": "housing",
       "label": "Housing & basic stability",
-      "description": "Short-term housing support, food access, and practical resources that help families establish a secure starting point."
+      "description": "Short-term housing costs and essential needs that can help an individual or family establish a more secure starting point."
     },
     {
       "id": "education",
       "label": "Language & education",
-      "description": "English learning, school navigation, college access, and educational pathways for children and adults."
+      "description": "English learning, tuition, school-related needs, training, certification, and other educational pathways."
     },
     {
       "id": "workforce",
-      "label": "Workforce & economic mobility",
-      "description": "Job readiness, vocational training, professional mentorship, certification, and pathways to stable employment."
+      "label": "Employment & economic mobility",
+      "description": "Job readiness, vocational training, professional licensing, tools, and other steps toward stable employment."
     },
     {
-      "id": "services",
-      "label": "Essential services & navigation",
-      "description": "Trusted navigation, qualified referrals, and support understanding unfamiliar systems and documents."
+      "id": "legal",
+      "label": "Legal services",
+      "description": "Qualified legal assistance connected to an applicant's stability, safety, or ability to move forward."
     },
     {
       "id": "wellbeing",
-      "label": "Wellbeing & mental health",
-      "description": "Culturally responsive mental health, trauma-informed care, and family-centered wellbeing support."
+      "label": "Health & wellbeing",
+      "description": "Essential health, mental-health, and family wellbeing needs that are not otherwise accessible."
     },
     {
-      "id": "belonging",
-      "label": "Community belonging",
-      "description": "Community connection, cross-cultural understanding, mentorship, and welcoming local networks."
+      "id": "other",
+      "label": "Other essential needs",
+      "description": "Other clearly explained needs that align with the Foundation's charitable mission."
     }
   ],
   "requiredMaterials": [
-    "IRS determination letter or fiscal sponsorship documentation",
-    "Project narrative, community need, and population served",
-    "Project budget, requested amount, and itemized intended use of funds",
-    "Intended outcomes and how progress will be measured",
-    "Current organizational operating budget",
-    "Project timeline with key activities",
-    "Most recent financial statements available",
-    "Primary contact and organizational website, if available"
+    "Your name and current contact information",
+    "A clear description of the need or goal for which you are requesting assistance",
+    "The exact amount requested and a specific explanation of how the funds would be used",
+    "The people who would benefit from the assistance",
+    "The expected start date and timeframe for using the funds",
+    "Supporting information requested in the application that helps verify the need"
   ],
   "reviewProcess": [
     {
       "step": "01",
-      "title": "Completeness check",
-      "description": "Staff checks that the application and required materials are complete enough for review."
+      "title": "Applications collected",
+      "description": "Individual applications are collected during the current award cycle."
     },
     {
       "step": "02",
-      "title": "Eligibility & mission screen",
-      "description": "The request is reviewed for nonprofit status, geographic fit, population served, and alignment with funding priorities."
+      "title": "Eligibility & completeness",
+      "description": "The Foundation checks that the applicant is an individual and that the request includes enough information for review."
     },
     {
       "step": "03",
-      "title": "Program review",
-      "description": "Reviewers consider the proposed need, approach, feasibility, budget, timeline, and potential benefit."
+      "title": "Need & purpose review",
+      "description": "Reviewers consider the applicant's circumstances, intended use of funds, timing, and alignment with the Foundation's mission."
     },
     {
       "step": "04",
-      "title": "Clarification, if needed",
-      "description": "The Foundation may request additional information or a brief conversation before making a decision."
+      "title": "Cycle selection",
+      "description": "Eligible applications are considered together, and recipients are selected within the funds available for that cycle."
     },
     {
       "step": "05",
       "title": "Decision notice",
-      "description": "Applicants receive a written decision after the review period. Submission does not guarantee funding."
+      "description": "Applicants receive a decision or follow-up request. Submission and apparent eligibility do not guarantee an award."
     }
   ],
   "deadlines": [
     {
       "id": "next-cycle",
-      "cycle": "Rolling preliminary applications",
+      "cycle": "Next individual award cycle",
       "applicationOpen": "2026-07-25",
       "applicationClose": null,
       "decisionDate": null,
       "fundingStart": null,
       "fundingEnd": null,
-      "note": "Preliminary applications are accepted on a rolling basis. Review and decision timing is communicated individually while the Foundation finalizes future fixed grant cycles."
+      "note": "Applications are currently accepted for the next award cycle. A closing date, decision date, and funding period will be published when the cycle schedule is finalized."
     }
   ],
   "faqs": [
     {
-      "question": "Are applications open now?",
-      "answer": "Yes. Eligible organizations may submit a preliminary grant application on a rolling basis. A submission is not a guarantee of review, an award, or a particular decision date."
+      "question": "Who may apply?",
+      "answer": "This application is for individual refugees, immigrants, and their immediate family members seeking assistance for themselves or their household."
     },
     {
-      "question": "What size grants are available?",
-      "answer": "A minimum and maximum award size have not yet been published. Organizations may state the amount needed, and the request will be considered in context if a grant cycle is open."
+      "question": "Can an organization, nonprofit, or business apply?",
+      "answer": "No. The current award program accepts applications only from individuals. Requests submitted on behalf of an organization, company, or business are not eligible."
     },
     {
-      "question": "Can an organization without 501(c)(3) status apply?",
-      "answer": "An organization may appear eligible if it has an established eligible nonprofit fiscal sponsor. Fiscal sponsorship details will be requested during review."
+      "question": "What may an award support?",
+      "answer": "Requests may address housing and basic stability, education, employment, legal services, health and wellbeing, or another essential need that aligns with the Foundation's mission."
     },
     {
-      "question": "Do you fund individuals through this application?",
-      "answer": "No. This application is designed for nonprofit organizations and fiscally sponsored charitable projects. Individuals seeking information about support should contact the Foundation."
+      "question": "What size awards are available?",
+      "answer": "A minimum and maximum award size have not been published. Applicants should request the amount they need and explain specifically how it would be used."
     },
     {
-      "question": "Does an eligible questionnaire result guarantee funding?",
-      "answer": "No. The questionnaire is an initial alignment check only. Eligibility, review, available funds, and final approval all affect funding decisions."
+      "question": "How are recipients selected?",
+      "answer": "The Foundation reviews eligible applications together for each award cycle and considers need, intended use, timing, mission alignment, and the funds available."
     },
     {
-      "question": "Can we submit more than one project?",
-      "answer": "Submit one application per project. The Foundation may ask an organization to prioritize requests during review."
+      "question": "Does applying guarantee funding?",
+      "answer": "No. An application or favorable questionnaire result is not a guarantee of eligibility, review, or an award."
     },
     {
-      "question": "How are supporting documents protected?",
-      "answer": "Documents are sent directly to private server-side storage and are not placed in the public website files. Do not upload Social Security numbers, passports, bank details, or other unnecessary sensitive information."
+      "question": "How should I protect my privacy?",
+      "answer": "Use the official application form and provide only the information requested. Do not include Social Security numbers, bank details, passwords, or other unnecessary sensitive information."
     }
-  ],
-  "uploadRules": {
-    "acceptedExtensions": [".pdf", ".doc", ".docx"],
-    "maxFiles": 3,
-    "maxFileSizeMb": 5,
-    "maxTotalSizeMb": 10
-  }
+  ]
 }

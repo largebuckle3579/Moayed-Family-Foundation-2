@@ -5,9 +5,9 @@ import { DeadlineList } from "./components/DeadlineList";
 import { GrantSectionNav } from "./components/GrantSectionNav";
 
 export const metadata: Metadata = {
-  title: "Grants",
+  title: "Individual Assistance Awards",
   description:
-    "Review grant eligibility, funding priorities, required materials, deadlines, and the application process for Moayed Family Foundation organizational grants."
+    "Review eligibility, funding priorities, application dates, and the selection process for Moayed Family Foundation individual assistance awards."
 };
 
 export default function GrantsPage() {
@@ -17,22 +17,24 @@ export default function GrantsPage() {
       <section className="grant-hero">
         <div className="section-shell grant-hero-grid">
           <div>
-            <p className="eyebrow">Organizational grants</p>
-            <h1>Practical support for work that builds belonging.</h1>
+            <p className="eyebrow">Individual assistance awards</p>
+            <h1>Practical support for a more stable path forward.</h1>
             <p className="hero-lead">
-              The Moayed Family Foundation accepts preliminary grant
-              applications from eligible nonprofit organizations and fiscally
-              sponsored projects serving refugee and immigrant families.
+              Individuals may apply for help with a specific need or goal.
+              Applicants explain their circumstances, how much they are
+              requesting, and exactly how the funds would be used.
             </p>
             <div className="button-row">
-              <Link className="button button-primary" href="/grants/apply">
+              <a
+                className="button button-primary"
+                href={grants.applicationUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Start application
                 <span aria-hidden="true">↗</span>
-              </Link>
-              <Link
-                className="button button-quiet"
-                href="/grants/eligibility"
-              >
+              </a>
+              <Link className="button button-quiet" href="/grants/eligibility">
                 Check eligibility first
               </Link>
             </div>
@@ -42,7 +44,7 @@ export default function GrantsPage() {
             <strong>{grants.programStatus}</strong>
             <p>{grants.notice}</p>
             <span className="grant-updated">
-              Framework updated{" "}
+              Program updated{" "}
               {new Intl.DateTimeFormat("en-US", {
                 month: "long",
                 day: "numeric",
@@ -58,10 +60,10 @@ export default function GrantsPage() {
           <div className="section-heading">
             <div>
               <p className="section-label">Eligibility requirements</p>
-              <h2>Who the grant program is designed for.</h2>
+              <h2>Who the award program is designed for.</h2>
             </div>
             <p>
-              These requirements form the current planning framework. A
+              The program accepts applications from individuals only. A
               questionnaire result or submitted application does not guarantee
               funding.
             </p>
@@ -74,12 +76,8 @@ export default function GrantsPage() {
               </li>
             ))}
           </ol>
-          <Link
-            className="text-link grant-inline-link"
-            href="/grants/eligibility"
-          >
-            Take the eligibility questionnaire{" "}
-            <span aria-hidden="true">→</span>
+          <Link className="text-link grant-inline-link" href="/grants/eligibility">
+            Take the eligibility questionnaire <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -89,11 +87,11 @@ export default function GrantsPage() {
           <div className="section-heading">
             <div>
               <p className="section-label">Funding priorities</p>
-              <h2>Mission-aligned areas of work.</h2>
+              <h2>Needs the Foundation may consider.</h2>
             </div>
             <p>
-              Strong inquiries clearly connect the proposed project, population
-              served, and requested support to one or more priorities.
+              Strong applications connect a specific need, requested amount,
+              intended use, and realistic timeframe to one of these priorities.
             </p>
           </div>
           <div className="grant-priority-grid">
@@ -115,12 +113,11 @@ export default function GrantsPage() {
           <div className="section-heading">
             <div>
               <p className="section-label">Application deadlines</p>
-              <h2>Dates with a clear status.</h2>
+              <h2>Dates for each award cycle.</h2>
             </div>
             <p>
-              Once dates are entered in the central grant data file, each cycle
-              automatically displays as upcoming, open, or closed and activates
-              its calendar link.
+              Each cycle is automatically labeled upcoming, open, or closed as
+              dates are published.
             </p>
           </div>
           <DeadlineList deadlines={grants.deadlines} />
@@ -130,8 +127,8 @@ export default function GrantsPage() {
       <section className="content-section">
         <div className="section-shell materials-review-grid">
           <div>
-            <p className="section-label">Required materials</p>
-            <h2>Prepare once. Submit clearly.</h2>
+            <p className="section-label">What to prepare</p>
+            <h2>Explain the need clearly.</h2>
             <ul className="materials-list">
               {grants.requiredMaterials.map((material) => (
                 <li key={material}>{material}</li>
@@ -177,22 +174,24 @@ export default function GrantsPage() {
       <section className="callout-section">
         <div className="section-shell callout-card">
           <div className="callout-copy">
-            <p className="section-label">Ready to introduce your work?</p>
-            <h2>Submit a complete grant application.</h2>
+            <p className="section-label">Ready to apply?</p>
+            <h2>Tell us what support would make possible.</h2>
             <p>
-              Explain the need, proposed work, intended use of funds, expected
-              outcomes, budget, and timeline. Upload only the materials needed
-              to evaluate the request.
+              Share your circumstances, the amount requested, your intended
+              use of the funds, and the change the assistance could help you
+              achieve.
             </p>
           </div>
           <div className="callout-actions">
-            <Link className="button button-primary" href="/grants/apply">
-              Start application
-            </Link>
-            <Link
-              className="button button-outline"
-              href="/grants/recipients"
+            <a
+              className="button button-primary"
+              href={grants.applicationUrl}
+              target="_blank"
+              rel="noreferrer"
             >
+              Start application
+            </a>
+            <Link className="button button-outline" href="/grants/recipients">
               View recipient history
             </Link>
           </div>
