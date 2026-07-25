@@ -4,9 +4,9 @@ import { GrantSectionNav } from "../components/GrantSectionNav";
 import { RecipientDirectory } from "../components/RecipientDirectory";
 
 export const metadata: Metadata = {
-  title: "Grant & Assistance History",
+  title: "Recipient History",
   description:
-    "Search the Moayed Family Foundation's anonymized assistance history by year, focus area, and location."
+    "Search Moayed Family Foundation recipients and view the amount, year, and purpose of each documented award."
 };
 
 export default function GrantRecipientsPage() {
@@ -14,22 +14,22 @@ export default function GrantRecipientsPage() {
     <>
       <GrantSectionNav />
       <PageHero
-        eyebrow="Grant & assistance history"
-        title="Past support, shared responsibly."
-        intro="Search the Foundation's historical assistance records by year, focus area, and location. Organizational grantees can be added here as future grant cycles are completed."
+        eyebrow="Recipient history"
+        title="Every documented recipient and award."
+        intro="Search the Foundation's recipient records by name, year, or assistance type and see how much each person received and what the support was intended to address."
       />
       <section className="content-section content-section-white">
         <div className="section-shell privacy-notice">
           <div>
-            <p className="section-label">Privacy first</p>
-            <h2>Individual recipients are intentionally anonymized.</h2>
+            <p className="section-label">Published record</p>
+            <h2>Clear amounts, purposes, and dates.</h2>
           </div>
           <p>
-            Historical records contain sensitive personal and immigration
-            information. This public directory includes only safe, general
-            information about the year and purpose of assistance. Names,
-            addresses, birth dates, phone numbers, identification numbers, and
-            immigration details are never published here.
+            This directory publishes recipient names, assistance amounts,
+            purposes, and time periods from the Foundation&apos;s records. It
+            does not publish addresses, birth dates, phone numbers,
+            identification numbers, immigration details, or other private
+            information.
           </p>
         </div>
       </section>

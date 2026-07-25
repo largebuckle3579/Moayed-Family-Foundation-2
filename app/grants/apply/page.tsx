@@ -7,7 +7,7 @@ import { GrantSectionNav } from "../components/GrantSectionNav";
 export const metadata: Metadata = {
   title: "Grant Application",
   description:
-    "Submit a secure organizational grant inquiry to the Moayed Family Foundation."
+    "Submit a secure organizational grant application to the Moayed Family Foundation."
 };
 
 export default function GrantApplicationPage() {
@@ -15,9 +15,9 @@ export default function GrantApplicationPage() {
     <>
       <GrantSectionNav />
       <PageHero
-        eyebrow="Secure grant inquiry"
-        title="Introduce your organization and proposed work."
-        intro="This inquiry is stored on a secure server-side system. Review the current planning notice before submitting, and do not include unnecessary sensitive information."
+        eyebrow="Secure grant application"
+        title="Make a clear, complete case for your work."
+        intro="Tell the Foundation about your organization, the community need, how grant funds would be used, the outcomes you intend to achieve, and the timeline for delivering the work."
       />
       <section className="content-section content-section-white">
         <div className="section-shell application-intro">
@@ -35,7 +35,9 @@ export default function GrantApplicationPage() {
             <ul>
               <li>Organization and nonprofit-status information</li>
               <li>Primary contact details</li>
-              <li>Requested amount and project description</li>
+              <li>Requested amount and total project budget</li>
+              <li>A specific explanation of how grant funds would be used</li>
+              <li>Intended outcomes and how progress will be measured</li>
               <li>Population, location, and project timeline</li>
               <li>Optional PDF or Word supporting documents</li>
             </ul>

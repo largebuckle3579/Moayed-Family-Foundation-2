@@ -1,8 +1,8 @@
 {
   "programName": "Moayed Family Foundation Organizational Grants",
-  "programStatus": "Grant cycle in development",
+  "programStatus": "Applications accepted for preliminary review",
   "lastUpdated": "2026-07-25",
-  "notice": "The Foundation is developing its first formal organizational grant cycle. The framework below is intended to help nonprofit organizations prepare, but dates, award sizes, and final requirements may be refined before an application window opens.",
+  "notice": "Eligible nonprofit organizations and fiscally sponsored projects may submit a grant application for preliminary review. Applications should clearly explain the community need, proposed work, intended use of funds, measurable outcomes, budget, and timeline. Submission does not guarantee review or funding, and award timing depends on mission alignment and available funds.",
   "serviceArea": "San Francisco Bay Area",
   "targetPopulation": "Refugee and immigrant families",
   "eligibilityRequirements": [
@@ -46,8 +46,9 @@
   ],
   "requiredMaterials": [
     "IRS determination letter or fiscal sponsorship documentation",
-    "Project narrative and population served",
-    "Project budget and requested amount",
+    "Project narrative, community need, and population served",
+    "Project budget, requested amount, and itemized intended use of funds",
+    "Intended outcomes and how progress will be measured",
     "Current organizational operating budget",
     "Project timeline with key activities",
     "Most recent financial statements available",
@@ -57,7 +58,7 @@
     {
       "step": "01",
       "title": "Completeness check",
-      "description": "Staff checks that the inquiry and required materials are complete enough for review."
+      "description": "Staff checks that the application and required materials are complete enough for review."
     },
     {
       "step": "02",
@@ -83,19 +84,19 @@
   "deadlines": [
     {
       "id": "next-cycle",
-      "cycle": "Next organizational grant cycle",
-      "applicationOpen": null,
+      "cycle": "Rolling preliminary applications",
+      "applicationOpen": "2026-07-25",
       "applicationClose": null,
       "decisionDate": null,
       "fundingStart": null,
       "fundingEnd": null,
-      "note": "Dates will be announced after the Foundation confirms the first formal grant cycle."
+      "note": "Preliminary applications are accepted on a rolling basis. Review and decision timing is communicated individually while the Foundation finalizes future fixed grant cycles."
     }
   ],
   "faqs": [
     {
       "question": "Are applications open now?",
-      "answer": "Not yet. The Foundation is preparing its first formal organizational grant cycle. The inquiry form can be used to introduce your organization and project while dates are being finalized."
+      "answer": "Yes. Eligible organizations may submit a preliminary grant application on a rolling basis. A submission is not a guarantee of review, an award, or a particular decision date."
     },
     {
       "question": "What size grants are available?",
@@ -107,7 +108,7 @@
     },
     {
       "question": "Do you fund individuals through this application?",
-      "answer": "No. This inquiry is designed for nonprofit organizations and fiscally sponsored charitable projects. Individuals seeking information about direct support should contact the Foundation."
+      "answer": "No. This application is designed for nonprofit organizations and fiscally sponsored charitable projects. Individuals seeking information about support should contact the Foundation."
     },
     {
       "question": "Does an eligible questionnaire result guarantee funding?",
@@ -115,7 +116,7 @@
     },
     {
       "question": "Can we submit more than one project?",
-      "answer": "Submit one inquiry per project. The Foundation may ask an organization to prioritize requests during review."
+      "answer": "Submit one application per project. The Foundation may ask an organization to prioritize requests during review."
     },
     {
       "question": "How are supporting documents protected?",

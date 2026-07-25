@@ -28,8 +28,11 @@ const REQUIRED_FIELDS = [
   "contactName",
   "contactEmail",
   "requestedAmount",
+  "projectBudget",
   "projectTitle",
   "projectDescription",
+  "useOfFunds",
+  "intendedOutcomes",
   "populationServed",
   "serviceArea",
   "programCategory",
@@ -115,8 +118,11 @@ async function ensureSchema(db: D1Database) {
         contact_email TEXT NOT NULL,
         contact_phone TEXT,
         requested_amount_cents INTEGER NOT NULL,
+        project_budget_cents INTEGER DEFAULT 0 NOT NULL,
         project_title TEXT NOT NULL,
         project_description TEXT NOT NULL,
+        use_of_funds TEXT DEFAULT '' NOT NULL,
+        intended_outcomes TEXT DEFAULT '' NOT NULL,
         population_served TEXT NOT NULL,
         service_area TEXT NOT NULL,
         program_category TEXT NOT NULL,
@@ -261,6 +267,22 @@ export async function POST(request: Request) {
     fieldErrors.requestedAmount =
       "Enter an amount between $1 and $10,000,000.";
   }
+  const projectBudget = Number(textValue(formData, "projectBudget"));
+  if (
+    !Number.isFinite(projectBudget) ||
+    projectBudget <= 0 ||
+    projectBudget > 100_000_000
+  ) {
+    fieldErrors.projectBudget =
+      "Enter a total project budget between $1 and $100,000,000.";
+  } else if (
+    Number.isFinite(amount) &&
+    amount > 0 &&
+    amount > projectBudget
+  ) {
+    fieldErrors.requestedAmount =
+      "The requested amount cannot exceed the total project budget.";
+  }
 
   const projectDescription = textValue(formData, "projectDescription");
   if (
@@ -269,6 +291,22 @@ export async function POST(request: Request) {
   ) {
     fieldErrors.projectDescription =
       "Project description must be 100–5,000 characters.";
+  }
+  const useOfFunds = textValue(formData, "useOfFunds");
+  if (
+    useOfFunds &&
+    (useOfFunds.length < 100 || useOfFunds.length > 3000)
+  ) {
+    fieldErrors.useOfFunds =
+      "Proposed use of funds must be 100–3,000 characters.";
+  }
+  const intendedOutcomes = textValue(formData, "intendedOutcomes");
+  if (
+    intendedOutcomes &&
+    (intendedOutcomes.length < 100 || intendedOutcomes.length > 3000)
+  ) {
+    fieldErrors.intendedOutcomes =
+      "Intended outcomes must be 100–3,000 characters.";
   }
 
   const programCategory = textValue(formData, "programCategory");
@@ -399,11 +437,12 @@ export async function POST(request: Request) {
         `INSERT INTO grant_inquiries (
           id, public_reference, organization_name, nonprofit_status,
           fiscal_sponsor_name, organization_website, contact_name,
-          contact_email, contact_phone, requested_amount_cents, project_title,
-          project_description, population_served, service_area,
+          contact_email, contact_phone, requested_amount_cents,
+          project_budget_cents, project_title, project_description,
+          use_of_funds, intended_outcomes, population_served, service_area,
           program_category, project_start_date, project_end_date, status,
           created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       ).bind(
         inquiryId,
         reference,
@@ -415,8 +454,11 @@ export async function POST(request: Request) {
         contactEmail.slice(0, 200),
         textValue(formData, "contactPhone").slice(0, 40) || null,
         Math.round(amount * 100),
+        Math.round(projectBudget * 100),
         textValue(formData, "projectTitle").slice(0, 180),
         projectDescription,
+        useOfFunds,
+        intendedOutcomes,
         textValue(formData, "populationServed").slice(0, 1500),
         textValue(formData, "serviceArea").slice(0, 240),
         programCategory,
@@ -462,11 +504,11 @@ export async function POST(request: Request) {
     await Promise.allSettled(
       uploadedKeys.map((key) => runtimeEnv.GRANT_UPLOADS.delete(key))
     );
-    console.error("Grant inquiry submission failed", error);
+    console.error("Grant application submission failed", error);
     return json(
       {
         error:
-          "The inquiry could not be stored securely. Please try again later."
+          "The application could not be stored securely. Please try again later."
       },
       500
     );

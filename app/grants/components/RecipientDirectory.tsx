@@ -6,59 +6,67 @@ import recipients from "@/data/recipients.json";
 export function RecipientDirectory() {
   const years = useMemo(
     () =>
-      Array.from(new Set(recipients.map((entry) => entry.awardYear))).sort(
-        (a, b) => b - a
-      ),
+      Array.from(
+        new Set(recipients.flatMap((entry) => entry.years))
+      ).sort((a, b) => b - a),
     []
   );
-  const focusAreas = useMemo(
+  const assistanceTypes = useMemo(
     () =>
-      Array.from(new Set(recipients.map((entry) => entry.focusArea))).sort(),
-    []
-  );
-  const locations = useMemo(
-    () => Array.from(new Set(recipients.map((entry) => entry.location))).sort(),
+      Array.from(
+        new Set(
+          recipients.flatMap((entry) =>
+            entry.assistance.map((item) => item.type)
+          )
+        )
+      ).sort(),
     []
   );
   const [search, setSearch] = useState("");
   const [year, setYear] = useState("");
-  const [focus, setFocus] = useState("");
-  const [location, setLocation] = useState("");
+  const [assistanceType, setAssistanceType] = useState("");
 
   const filtered = recipients.filter((entry) => {
     const query = search.trim().toLowerCase();
     const searchable = [
-      entry.organization,
-      entry.project,
-      entry.description,
-      entry.fundingCategory
+      entry.recipientName,
+      ...entry.assistance.flatMap((item) => [
+        item.type,
+        item.period,
+        item.description
+      ])
     ]
       .join(" ")
       .toLowerCase();
     return (
       (!query || searchable.includes(query)) &&
-      (!year || entry.awardYear === Number(year)) &&
-      (!focus || entry.focusArea === focus) &&
-      (!location || entry.location === location)
+      (!year || entry.years.includes(Number(year))) &&
+      (!assistanceType ||
+        entry.assistance.some((item) => item.type === assistanceType))
     );
   });
 
   function resetFilters() {
     setSearch("");
     setYear("");
-    setFocus("");
-    setLocation("");
+    setAssistanceType("");
   }
+
+  const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
 
   return (
     <div>
       <div className="directory-filters" aria-label="Recipient filters">
         <div className="form-field directory-search">
-          <label htmlFor="recipient-search">Organization or project</label>
+          <label htmlFor="recipient-search">Recipient name</label>
           <input
             id="recipient-search"
             type="search"
-            placeholder="Search recipient history"
+            placeholder="Search by name or assistance"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
@@ -79,29 +87,14 @@ export function RecipientDirectory() {
           </select>
         </div>
         <div className="form-field">
-          <label htmlFor="recipient-focus">Focus area</label>
+          <label htmlFor="recipient-focus">Assistance type</label>
           <select
             id="recipient-focus"
-            value={focus}
-            onChange={(event) => setFocus(event.target.value)}
+            value={assistanceType}
+            onChange={(event) => setAssistanceType(event.target.value)}
           >
-            <option value="">All focus areas</option>
-            {focusAreas.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="form-field">
-          <label htmlFor="recipient-location">Location</label>
-          <select
-            id="recipient-location"
-            value={location}
-            onChange={(event) => setLocation(event.target.value)}
-          >
-            <option value="">All locations</option>
-            {locations.map((option) => (
+            <option value="">All assistance types</option>
+            {assistanceTypes.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -124,30 +117,36 @@ export function RecipientDirectory() {
           {filtered.map((entry) => (
             <article className="recipient-entry" key={entry.id}>
               <div className="recipient-entry-meta">
-                <span>{entry.awardYear}</span>
-                <span>{entry.location}</span>
-                <span>{entry.fundingCategory}</span>
+                <span>{entry.years.join("–")}</span>
+                <span>
+                  {entry.assistance.length}{" "}
+                  {entry.assistance.length === 1 ? "award" : "awards"}
+                </span>
               </div>
-              <h2>{entry.organization}</h2>
-              <h3>{entry.project}</h3>
-              <p>{entry.description}</p>
-              <dl>
-                <div>
-                  <dt>Focus area</dt>
-                  <dd>{entry.focusArea}</dd>
-                </div>
-                <div>
-                  <dt>Records represented</dt>
-                  <dd>{entry.recordCount}</dd>
-                </div>
-              </dl>
+              <h2>{entry.recipientName}</h2>
+              <p className="recipient-total">
+                <span>Total received</span>
+                <strong>{currency.format(entry.totalAmount)}</strong>
+              </p>
+              <div className="recipient-awards">
+                {entry.assistance.map((item) => (
+                  <article key={`${entry.id}-${item.type}`}>
+                    <div>
+                      <h3>{item.type}</h3>
+                      <span>{item.period}</span>
+                    </div>
+                    <strong>{currency.format(item.amount)}</strong>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
             </article>
           ))}
         </div>
       ) : (
         <div className="directory-empty">
           <h2>No entries match those filters.</h2>
-          <p>Try another year, location, focus area, or search term.</p>
+          <p>Try another name, year, assistance type, or search term.</p>
           <button
             className="button button-outline"
             type="button"

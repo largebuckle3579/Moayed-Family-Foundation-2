@@ -1,90 +1,344 @@
 [
   {
-    "id": "2019-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2019,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 6,
-    "description": "Six confidential assistance records supported short-term housing needs beginning in 2019. Names and personal details are withheld to protect recipient privacy."
+    "id": "aysel-samadova",
+    "recipientName": "Aysel Samadova",
+    "totalAmount": 3000,
+    "years": [2019],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "March-August 2019",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
   },
   {
-    "id": "2019-legal-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Legal assistance",
-    "awardYear": 2019,
-    "focusArea": "Essential services & navigation",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported legal-service needs in 2019. Names and personal details are withheld to protect recipient privacy."
+    "id": "fatemeh-nobakht",
+    "recipientName": "Fatemeh Nobakht",
+    "totalAmount": 500,
+    "years": [2019],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 500,
+        "period": "April 2019",
+        "description": "Short-term housing assistance."
+      }
+    ]
   },
   {
-    "id": "2020-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2020,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 7,
-    "description": "Seven confidential assistance records supported short-term housing needs beginning in 2020."
+    "id": "zamina-yadullayeva",
+    "recipientName": "Zamina Yadullayeva",
+    "totalAmount": 3000,
+    "years": [2019],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "July-December 2019",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
   },
   {
-    "id": "2021-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2021,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported short-term housing needs beginning in 2021."
+    "id": "farid-davudov",
+    "recipientName": "Farid Davudov",
+    "totalAmount": 2500,
+    "years": [2019],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 500,
+        "period": "August 2019",
+        "description": "Short-term housing assistance."
+      },
+      {
+        "type": "Legal assistance",
+        "amount": 2000,
+        "period": "August 2019",
+        "description": "Financial support for legal-service needs."
+      }
+    ]
   },
   {
-    "id": "2022-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2022,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported short-term housing needs beginning in 2022."
+    "id": "qizilgul-alimammadova",
+    "recipientName": "Qizilgul Alimammadova",
+    "totalAmount": 3000,
+    "years": [2019, 2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "September 2019-February 2020",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
   },
   {
-    "id": "2023-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2023,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported short-term housing needs beginning in 2023."
+    "id": "urfan-guliyev",
+    "recipientName": "Urfan Guliyev",
+    "totalAmount": 3000,
+    "years": [2019, 2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "September 2019-February 2020",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
   },
   {
-    "id": "2024-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2024,
-    "focusArea": "Housing & basic stability",
-    "location": "California",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported short-term housing needs beginning in 2024."
+    "id": "konul-soltanova",
+    "recipientName": "Konul Soltanova",
+    "totalAmount": 3000,
+    "years": [2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "January-June 2020",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
   },
   {
-    "id": "2025-housing-assistance",
-    "organization": "Direct assistance recipients (names withheld)",
-    "project": "Short-term housing support",
-    "awardYear": 2025,
-    "focusArea": "Housing & basic stability",
-    "location": "Virginia",
-    "fundingCategory": "Direct assistance",
-    "recordCount": 2,
-    "description": "Two confidential assistance records supported short-term housing needs beginning in 2025."
+    "id": "mohammad-saatnia",
+    "recipientName": "Mohammad Saatnia",
+    "totalAmount": 500,
+    "years": [2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 500,
+        "period": "May 2020",
+        "description": "Short-term housing assistance."
+      }
+    ]
+  },
+  {
+    "id": "sima-niktalean",
+    "recipientName": "Sima Niktalean",
+    "totalAmount": 1000,
+    "years": [2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 1000,
+        "period": "May-June 2020",
+        "description": "Two monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "aynur-talibova",
+    "recipientName": "Aynur Talibova",
+    "totalAmount": 3000,
+    "years": [2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "March-August 2020",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "mahir-qurbanov",
+    "recipientName": "Mahir Qurbanov",
+    "totalAmount": 3000,
+    "years": [2020],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2020",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "rovshan-ismayilov",
+    "recipientName": "Rovshan Ismayilov",
+    "totalAmount": 3000,
+    "years": [2020, 2021],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "September 2020-February 2021",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "simran-bakhishov",
+    "recipientName": "Simran Bakhishov",
+    "totalAmount": 3000,
+    "years": [2020, 2021],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2020-March 2021",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "rahim-rahimli",
+    "recipientName": "Rahim Rahimli",
+    "totalAmount": 3000,
+    "years": [2021],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2021",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "huseyn-aliyev",
+    "recipientName": "Huseyn Aliyev",
+    "totalAmount": 3000,
+    "years": [2021, 2022],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2021-March 2022",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "gulnara-jabrayilova",
+    "recipientName": "Gulnara Jabrayilova",
+    "totalAmount": 3000,
+    "years": [2022],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2022",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "alakbarov-farhad",
+    "recipientName": "Alakbarov Farhad",
+    "totalAmount": 3000,
+    "years": [2022, 2023],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2022-March 2023",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "yavarifar-khosrov",
+    "recipientName": "Yavarifar Khosrov",
+    "totalAmount": 3000,
+    "years": [2023],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2023",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "nuriyeva-shahla",
+    "recipientName": "Nuriyeva Shahla",
+    "totalAmount": 3000,
+    "years": [2023, 2024],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2023-March 2024",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "rahimli-ulviyya",
+    "recipientName": "Rahimli Ulviyya",
+    "totalAmount": 3000,
+    "years": [2024],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2024",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "ahmadova-narmina",
+    "recipientName": "Ahmadova Narmina",
+    "totalAmount": 3000,
+    "years": [2024, 2025],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2024-March 2025",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "alivev-anar",
+    "recipientName": "Alivev Anar",
+    "totalAmount": 3000,
+    "years": [2025],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "April-September 2025",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "alivev-hasan",
+    "recipientName": "Alivev Hasan",
+    "totalAmount": 3000,
+    "years": [2025, 2026],
+    "assistance": [
+      {
+        "type": "Housing support",
+        "amount": 3000,
+        "period": "October 2025-March 2026",
+        "description": "Six monthly payments supporting short-term housing stability."
+      }
+    ]
+  },
+  {
+    "id": "mushvig-mammadov",
+    "recipientName": "Mushvig Mammadov",
+    "totalAmount": 2000,
+    "years": [2019],
+    "assistance": [
+      {
+        "type": "Legal assistance",
+        "amount": 2000,
+        "period": "August 2019",
+        "description": "Financial support for legal-service needs."
+      }
+    ]
   }
 ]

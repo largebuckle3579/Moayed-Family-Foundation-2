@@ -6,7 +6,7 @@ import { GrantSectionNav } from "../components/GrantSectionNav";
 export const metadata: Metadata = {
   title: "Grant Eligibility Questionnaire",
   description:
-    "Use the Moayed Family Foundation grant eligibility questionnaire to check initial alignment before submitting an organizational grant inquiry."
+    "Use the Moayed Family Foundation grant eligibility questionnaire to check initial alignment before submitting an organizational grant application."
 };
 
 export default function GrantEligibilityPage() {

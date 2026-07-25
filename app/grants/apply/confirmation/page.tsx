@@ -26,10 +26,10 @@ export default async function GrantConfirmationPage({
           <span className="confirmation-mark" aria-hidden="true">
             ✓
           </span>
-          <p className="eyebrow">Inquiry received</p>
+          <p className="eyebrow">Application received</p>
           <h1>Thank you for introducing your work.</h1>
           <p>
-            The grant inquiry was submitted to the Foundation&apos;s private
+            The grant application was submitted to the Foundation&apos;s private
             review system. Keep the reference below for your records.
           </p>
           <div className="confirmation-reference">

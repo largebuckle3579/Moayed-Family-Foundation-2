@@ -36,11 +36,12 @@ function formatPeriod(start: string | null, end: string | null) {
 function getStatus(deadline: Deadline) {
   const opens = parseDate(deadline.applicationOpen);
   const closes = parseDate(deadline.applicationClose);
-  if (!opens || !closes) return "Dates pending";
+  if (!opens) return "Dates pending";
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   if (today < opens) return "Upcoming";
+  if (!closes) return "Open";
   if (today <= closes) return "Open";
   return "Closed";
 }
@@ -50,8 +51,10 @@ function toCalendarDate(value: string) {
 }
 
 function calendarHref(deadline: Deadline) {
-  if (!deadline.applicationOpen || !deadline.applicationClose) return null;
-  const end = new Date(`${deadline.applicationClose}T12:00:00`);
+  if (!deadline.applicationOpen) return null;
+  const end = new Date(
+    `${deadline.applicationClose ?? deadline.applicationOpen}T12:00:00`
+  );
   end.setDate(end.getDate() + 1);
   const endValue = [
     end.getFullYear(),

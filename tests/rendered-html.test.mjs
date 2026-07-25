@@ -31,6 +31,8 @@ test("server-renders the finished foundation home page", async () => {
   const html = await response.text();
   assert.match(html, /A stronger beginning starts with belonging/);
   assert.match(html, /Moayed Family Foundation/);
+  assert.match(html, /\$63,500/);
+  assert.match(html, /24/);
   assert.match(html, /href="\/what-we-do"/);
   assert.match(html, /href="\/impact"/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/);
@@ -75,10 +77,14 @@ test("grant experience renders its key public paths and notices", async () => {
   ]);
 
   assert.match(overview, /Start application/i);
-  assert.match(overview, /Grant cycle in development/i);
+  assert.match(overview, /Applications accepted for preliminary review/i);
   assert.match(overview, /Application deadlines/i);
-  assert.match(recipients, /Individual recipients are intentionally anonymized/i);
-  assert.match(recipients, /Direct assistance recipients \(names withheld\)/i);
+  assert.match(recipients, /Every documented recipient and award/i);
+  assert.match(recipients, /Aysel Samadova/i);
+  assert.match(recipients, /Mushvig Mammadov/i);
+  assert.match(recipients, /Legal assistance/i);
+  assert.match(recipients, /\$2,500/i);
+  assert.doesNotMatch(recipients, /Direct assistance/i);
 });
 
 test("grant data and private submission services are configured separately", async () => {
@@ -107,7 +113,21 @@ test("grant data and private submission services are configured separately", asy
   assert.match(routeSource, /submission_rate_limits/);
   assert.match(routeSource, /faxNumber/);
   assert.match(directorySource, /@\/data\/recipients\.json/);
-  assert.ok(recipientRecords.length > 0);
+  assert.equal(recipientRecords.length, 24);
+  assert.equal(
+    recipientRecords.reduce((total, record) => total + record.totalAmount, 0),
+    63500,
+  );
+  assert.equal(
+    recipientRecords.flatMap((record) => record.assistance).length,
+    25,
+  );
+  assert.equal(
+    recipientRecords
+      .flatMap((record) => record.assistance)
+      .filter((award) => award.type === "Legal assistance").length,
+    2,
+  );
 
   for (const record of recipientRecords) {
     for (const sensitiveField of [
@@ -125,4 +145,9 @@ test("grant data and private submission services are configured separately", asy
       );
     }
   }
+
+  assert.doesNotMatch(
+    recipientsText,
+    /"ssn"|"address"|"phone"|"dateOfBirth"|"immigrationStatus"|"maritalStatus"/i,
+  );
 });

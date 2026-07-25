@@ -1,0 +1,31 @@
+{
+  "internalRecords": {
+    "period": "2019-2026",
+    "peopleSupported": 24,
+    "assistanceRecords": 25,
+    "totalAssistance": 63500,
+    "housingAwards": 23,
+    "housingAmount": 59500,
+    "legalAwards": 2,
+    "legalAmount": 4000,
+    "methodology": "Totals are calculated from the payment amount and months listed for each recipient in the Foundation's recipient workbook. One recipient received both housing and legal assistance and is counted once in people supported but twice in assistance records."
+  },
+  "publicRecord": {
+    "ein": "83-1724909",
+    "taxExemptSince": "December 2018",
+    "filingYear": 2024,
+    "charitableActivityExpenses": 6000,
+    "totalAssets": 1425499,
+    "note": "Public filing figures provide organizational context and may overlap with the Foundation's internal recipient records; they are not added to the internal assistance total.",
+    "sources": [
+      {
+        "label": "IRS-sourced Form 990-PF data via ProPublica Nonprofit Explorer",
+        "url": "https://projects.propublica.org/nonprofits/organizations/831724909"
+      },
+      {
+        "label": "IRS filing profile via Grantmakers.io",
+        "url": "https://www.grantmakers.io/profiles/v1/831724909-moayed-family-foundation-inc/"
+      }
+    ]
+  }
+}

@@ -17,8 +17,11 @@ const requiredFields = [
   "contactName",
   "contactEmail",
   "requestedAmount",
+  "projectBudget",
   "projectTitle",
   "projectDescription",
+  "useOfFunds",
+  "intendedOutcomes",
   "populationServed",
   "serviceArea",
   "programCategory",
@@ -76,12 +79,36 @@ export function GrantInquiryForm() {
       nextErrors.requestedAmount =
         "Enter a requested amount greater than zero.";
     }
+    const projectBudget = Number(formData.get("projectBudget"));
+    if (!Number.isFinite(projectBudget) || projectBudget <= 0) {
+      nextErrors.projectBudget =
+        "Enter a total project budget greater than zero.";
+    } else if (
+      Number.isFinite(amount) &&
+      amount > 0 &&
+      amount > projectBudget
+    ) {
+      nextErrors.requestedAmount =
+        "The requested amount cannot exceed the total project budget.";
+    }
     const description = String(
       formData.get("projectDescription") ?? ""
     ).trim();
     if (description && description.length < 100) {
       nextErrors.projectDescription =
         "Provide at least 100 characters so reviewers can understand the project.";
+    }
+    const useOfFunds = String(formData.get("useOfFunds") ?? "").trim();
+    if (useOfFunds && useOfFunds.length < 100) {
+      nextErrors.useOfFunds =
+        "Provide at least 100 characters explaining how the grant would be spent.";
+    }
+    const intendedOutcomes = String(
+      formData.get("intendedOutcomes") ?? ""
+    ).trim();
+    if (intendedOutcomes && intendedOutcomes.length < 100) {
+      nextErrors.intendedOutcomes =
+        "Provide at least 100 characters describing the intended outcomes.";
     }
     const start = String(formData.get("projectStartDate") ?? "");
     const end = String(formData.get("projectEndDate") ?? "");
@@ -157,7 +184,7 @@ export function GrantInquiryForm() {
         const serverErrors = payload.fieldErrors ?? {
           form:
             payload.error ??
-            "We could not submit the inquiry. Please review the form and try again."
+            "We could not submit the application. Please review the form and try again."
         };
         setErrors(serverErrors);
         requestAnimationFrame(() => errorSummaryRef.current?.focus());
@@ -196,7 +223,7 @@ export function GrantInquiryForm() {
           <h2>Please review the application.</h2>
           <p>
             {errors.form ??
-              "One or more fields need attention before the inquiry can be submitted."}
+              "One or more fields need attention before the application can be submitted."}
           </p>
         </div>
       ) : null}
@@ -223,7 +250,7 @@ export function GrantInquiryForm() {
           <span>01</span>
           <div>
             <h2 id="organization-heading">Organization</h2>
-            <p>Tell us who is submitting the inquiry.</p>
+            <p>Tell us who is submitting the application.</p>
           </div>
         </div>
         <div className="form-grid">
@@ -300,7 +327,7 @@ export function GrantInquiryForm() {
           <span>02</span>
           <div>
             <h2 id="contact-heading">Primary contact</h2>
-            <p>Who should the Foundation contact about this inquiry?</p>
+            <p>Who should the Foundation contact about this application?</p>
           </div>
         </div>
         <div className="form-grid">
@@ -351,8 +378,11 @@ export function GrantInquiryForm() {
         <div className="form-section-heading">
           <span>03</span>
           <div>
-            <h2 id="project-heading">Project & request</h2>
-            <p>Describe the work, its timing, and the people it will serve.</p>
+            <h2 id="project-heading">Funding request & intended impact</h2>
+            <p>
+              Explain the need, proposed work, use of funds, outcomes, budget,
+              timing, and people served.
+            </p>
           </div>
         </div>
         <div className="form-grid">
@@ -411,15 +441,43 @@ export function GrantInquiryForm() {
             </span>
             <ErrorMessage field="requestedAmount" errors={errors} />
           </div>
+          <div className="form-field">
+            <label htmlFor="projectBudget">Total project budget</label>
+            <div className="currency-field">
+              <span aria-hidden="true">$</span>
+              <input
+                id="projectBudget"
+                name="projectBudget"
+                type="number"
+                min="1"
+                max="100000000"
+                step="1"
+                inputMode="numeric"
+                aria-invalid={Boolean(errors.projectBudget)}
+                aria-describedby={describedBy(
+                  "projectBudget",
+                  errors,
+                  "projectBudget-help"
+                )}
+              />
+            </div>
+            <span className="field-help" id="projectBudget-help">
+              Enter the total cost of the proposed project, not the
+              organization&apos;s annual budget.
+            </span>
+            <ErrorMessage field="projectBudget" errors={errors} />
+          </div>
           <div className="form-field form-field-wide">
-            <label htmlFor="projectDescription">Project description</label>
+            <label htmlFor="projectDescription">
+              Community need and project approach
+            </label>
             <textarea
               id="projectDescription"
               name="projectDescription"
               rows={8}
               minLength={100}
               maxLength={5000}
-              placeholder="Describe the need, proposed activities, intended outcomes, and how grant funds would be used."
+              placeholder="Describe the community need, the proposed activities, and why your organization is well positioned to carry out this work."
               aria-invalid={Boolean(errors.projectDescription)}
               aria-describedby={describedBy(
                 "projectDescription",
@@ -431,7 +489,54 @@ export function GrantInquiryForm() {
               100–5,000 characters. Do not include sensitive personal
               information about individual participants.
             </span>
-            <ErrorMessage field="projectDescription" errors={errors} />
+              <ErrorMessage field="projectDescription" errors={errors} />
+          </div>
+          <div className="form-field form-field-wide">
+            <label htmlFor="useOfFunds">Proposed use of grant funds</label>
+            <textarea
+              id="useOfFunds"
+              name="useOfFunds"
+              rows={6}
+              minLength={100}
+              maxLength={3000}
+              placeholder="Explain specifically how the requested grant would be allocated—for example, program staff, participant support, housing, supplies, professional services, transportation, or other project costs."
+              aria-invalid={Boolean(errors.useOfFunds)}
+              aria-describedby={describedBy(
+                "useOfFunds",
+                errors,
+                "useOfFunds-help"
+              )}
+            />
+            <span className="field-help" id="useOfFunds-help">
+              100–3,000 characters. Be specific enough for reviewers to
+              understand the relationship between the request and the project
+              budget.
+            </span>
+            <ErrorMessage field="useOfFunds" errors={errors} />
+          </div>
+          <div className="form-field form-field-wide">
+            <label htmlFor="intendedOutcomes">
+              Intended outcomes and measurement
+            </label>
+            <textarea
+              id="intendedOutcomes"
+              name="intendedOutcomes"
+              rows={6}
+              minLength={100}
+              maxLength={3000}
+              placeholder="Describe what should be different for participants if the project succeeds and how your organization will track progress."
+              aria-invalid={Boolean(errors.intendedOutcomes)}
+              aria-describedby={describedBy(
+                "intendedOutcomes",
+                errors,
+                "intendedOutcomes-help"
+              )}
+            />
+            <span className="field-help" id="intendedOutcomes-help">
+              100–3,000 characters. Include practical outputs or outcomes and
+              the evidence you expect to collect.
+            </span>
+            <ErrorMessage field="intendedOutcomes" errors={errors} />
           </div>
           <div className="form-field form-field-wide">
             <label htmlFor="populationServed">Population served</label>
@@ -489,7 +594,7 @@ export function GrantInquiryForm() {
           <span>04</span>
           <div>
             <h2 id="documents-heading">Supporting documents</h2>
-            <p>Upload only documents needed for this inquiry.</p>
+            <p>Upload only documents needed for this application.</p>
           </div>
         </div>
         <div className="form-field">
@@ -528,7 +633,7 @@ export function GrantInquiryForm() {
             aria-describedby={describedBy("certification", errors)}
           />
           <span>
-            I confirm that I am authorized to submit this inquiry, the
+            I confirm that I am authorized to submit this application, the
             information is accurate to the best of my knowledge, and uploaded
             documents do not contain unnecessary sensitive personal data.
           </span>
@@ -539,7 +644,7 @@ export function GrantInquiryForm() {
           type="submit"
           disabled={submitting}
         >
-          {submitting ? "Submitting securely…" : "Submit grant inquiry"}
+          {submitting ? "Submitting securely…" : "Submit grant application"}
         </button>
         <p className="submission-note">
           Submission is not a guarantee of eligibility, review, or funding.

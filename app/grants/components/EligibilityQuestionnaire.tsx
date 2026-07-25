@@ -299,7 +299,7 @@ export function EligibilityQuestionnaire() {
           {result.aligned ? (
             <p>
               Based on these answers, the organization appears eligible to
-              submit an inquiry under the current framework.
+              submit an application under the current framework.
             </p>
           ) : (
             <>

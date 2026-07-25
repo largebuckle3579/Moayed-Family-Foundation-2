@@ -20,9 +20,9 @@ export default function GrantsPage() {
             <p className="eyebrow">Organizational grants</p>
             <h1>Practical support for work that builds belonging.</h1>
             <p className="hero-lead">
-              The Moayed Family Foundation is preparing a formal grant program
-              for nonprofit organizations serving refugee and immigrant
-              families.
+              The Moayed Family Foundation accepts preliminary grant
+              applications from eligible nonprofit organizations and fiscally
+              sponsored projects serving refugee and immigrant families.
             </p>
             <div className="button-row">
               <Link className="button button-primary" href="/grants/apply">
@@ -62,7 +62,7 @@ export default function GrantsPage() {
             </div>
             <p>
               These requirements form the current planning framework. A
-              questionnaire result or submitted inquiry does not guarantee
+              questionnaire result or submitted application does not guarantee
               funding.
             </p>
           </div>
@@ -178,10 +178,11 @@ export default function GrantsPage() {
         <div className="section-shell callout-card">
           <div className="callout-copy">
             <p className="section-label">Ready to introduce your work?</p>
-            <h2>Start with a secure grant inquiry.</h2>
+            <h2>Submit a complete grant application.</h2>
             <p>
-              Complete the online form and upload only the materials needed to
-              understand your organization and proposed project.
+              Explain the need, proposed work, intended use of funds, expected
+              outcomes, budget, and timeline. Upload only the materials needed
+              to evaluate the request.
             </p>
           </div>
           <div className="callout-actions">

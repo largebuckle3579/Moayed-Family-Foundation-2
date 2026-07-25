@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import impact from "@/data/impact.json";
 import { CallToAction } from "./components/CallToAction";
 
 export const metadata: Metadata = {
@@ -32,6 +33,12 @@ const pathways = [
 ];
 
 export default function Home() {
+  const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
+
   return (
     <>
       <section className="hero section-shell">
@@ -138,22 +145,39 @@ export default function Home() {
 
       <section className="impact-preview">
         <div className="section-shell impact-preview-grid">
-          <div className="impact-orbit" aria-hidden="true">
-            <span className="orbit-one" />
-            <span className="orbit-two" />
-            <strong>Impact</strong>
+          <div className="impact-metric-board" aria-label="Documented impact">
+            <div>
+              <strong>{impact.internalRecords.peopleSupported}</strong>
+              <span>people supported</span>
+            </div>
+            <div>
+              <strong>
+                {currency.format(impact.internalRecords.totalAssistance)}
+              </strong>
+              <span>documented assistance</span>
+            </div>
+            <div>
+              <strong>{impact.internalRecords.housingAwards}</strong>
+              <span>housing awards</span>
+            </div>
+            <div>
+              <strong>{impact.internalRecords.legalAwards}</strong>
+              <span>legal-assistance awards</span>
+            </div>
           </div>
           <div className="impact-preview-copy">
             <p className="section-label section-label-light">Our impact</p>
-            <h2>Measured honestly. Shared with care.</h2>
+            <h2>Documented support, shared clearly.</h2>
             <p>
-              We are building our impact practice alongside our programs. As
-              verified results and community stories become available, this
-              site will grow with them. We will not fill the gap with invented
-              numbers.
+              Foundation records document{" "}
+              {impact.internalRecords.assistanceRecords} assistance awards
+              between 2019 and 2026, including short-term housing and legal
+              support. Public IRS-sourced records also confirm the Foundation
+              has been tax-exempt since {impact.publicRecord.taxExemptSince}.
             </p>
             <Link className="text-link text-link-light" href="/impact">
-              See how we define impact <span aria-hidden="true">→</span>
+              Review the numbers and methodology{" "}
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

@@ -121,9 +121,9 @@ export default function GetInvolvedPage() {
             <p className="section-label section-label-light">Donations</p>
             <h2>Online giving is coming later.</h2>
             <p>
-              For now, email the Foundation and we will guide you through the
-              current donation options. Please do not include card, bank, or
-              other payment details in your email.
+              Your support helps expand practical pathways through housing,
+              legal guidance, education, workforce preparation, and community
+              connection.
             </p>
           </div>
           <div className="donation-actions">

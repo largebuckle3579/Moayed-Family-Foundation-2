@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import impact from "@/data/impact.json";
 import { CallToAction } from "../components/CallToAction";
 import { PageHero } from "../components/PageHero";
 
 export const metadata: Metadata = {
   title: "Our Impact",
   description:
-    "See how Moayed Family Foundation defines impact and how verified program results will be reported as the work grows.",
+    "Review documented recipient support and public filing context for the Moayed Family Foundation.",
 };
 
 const outcomes = [
@@ -55,29 +56,72 @@ const reporting = [
 ];
 
 export default function ImpactPage() {
+  const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0
+  });
+
   return (
     <>
       <PageHero
         eyebrow="Our impact"
-        title="Progress deserves honest context."
-        intro="We are building the Foundation's impact practice alongside its programs. This page explains what we aim to change now and will hold verified results as they become available."
+        title="Documented support, with the context behind it."
+        intro="The figures below combine the Foundation's recipient workbook with public IRS-sourced filing information. Internal assistance and public filing figures are shown separately to avoid double counting."
       />
 
       <section className="content-section content-section-white">
         <div className="section-shell intro-grid">
-          <p className="section-label">Where we are</p>
+          <p className="section-label">Recorded impact</p>
           <div>
-            <h2>No placeholder numbers. No inflated claims.</h2>
+            <h2>Real recipients. Reconciled payment schedules.</h2>
             <p className="large-copy">
-              The Foundation does not yet have verified impact figures or
-              published participant stories ready for this website. Rather than
-              fill that space with estimates, we are beginning with the outcomes
-              the work is designed to support.
+              From 2019 through 2026, the Foundation&apos;s records document{" "}
+              {impact.internalRecords.peopleSupported} people receiving{" "}
+              {currency.format(impact.internalRecords.totalAssistance)} across{" "}
+              {impact.internalRecords.assistanceRecords} housing and legal
+              assistance records.
             </p>
             <p className="large-copy">
-              As programs develop, this page will be updated with real dates,
-              definitions, results, and context.
+              One person received both housing and legal support, so the number
+              of assistance records is one higher than the number of individual
+              recipients.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section">
+        <div className="section-shell">
+          <div className="impact-stat-grid">
+            <article>
+              <strong>{impact.internalRecords.peopleSupported}</strong>
+              <span>People supported</span>
+              <p>Unique recipients listed in the Foundation workbook.</p>
+            </article>
+            <article>
+              <strong>
+                {currency.format(impact.internalRecords.totalAssistance)}
+              </strong>
+              <span>Total documented support</span>
+              <p>Calculated from each listed payment and assistance period.</p>
+            </article>
+            <article>
+              <strong>{impact.internalRecords.housingAwards}</strong>
+              <span>Housing awards</span>
+              <p>
+                {currency.format(impact.internalRecords.housingAmount)} in
+                short-term housing support.
+              </p>
+            </article>
+            <article>
+              <strong>{impact.internalRecords.legalAwards}</strong>
+              <span>Legal-assistance awards</span>
+              <p>
+                {currency.format(impact.internalRecords.legalAmount)} in
+                legal-service support.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -108,15 +152,52 @@ export default function ImpactPage() {
       </section>
 
       <section className="content-section content-section-white">
+        <div className="section-shell public-record-layout">
+          <div>
+            <p className="section-label">Public filing context</p>
+            <h2>IRS-sourced information, kept separate.</h2>
+            <p className="large-copy">
+              Public records identify the Foundation as EIN{" "}
+              {impact.publicRecord.ein}, tax-exempt since{" "}
+              {impact.publicRecord.taxExemptSince}. Its{" "}
+              {impact.publicRecord.filingYear} Form 990-PF reported{" "}
+              {currency.format(
+                impact.publicRecord.charitableActivityExpenses
+              )}{" "}
+              in direct charitable activity expenses and{" "}
+              {currency.format(impact.publicRecord.totalAssets)} in year-end
+              assets.
+            </p>
+            <p>{impact.publicRecord.note}</p>
+          </div>
+          <aside className="source-panel">
+            <span className="mini-label">Research sources</span>
+            {impact.publicRecord.sources.map((source) => (
+              <a
+                href={source.url}
+                key={source.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {source.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </aside>
+        </div>
+      </section>
+
+      <section className="content-section">
         <div className="section-shell">
           <div className="section-heading">
             <div>
-              <p className="section-label">What we will report</p>
-              <h2>Numbers with meaning.</h2>
+              <p className="section-label">How we will keep reporting</p>
+              <h2>Numbers with definitions.</h2>
             </div>
             <p>
-              Future updates will be designed to help visitors understand what
-              happened, over what period, and why it matters.
+              Future updates will continue to show what happened, over what
+              period, how totals were calculated, and which source supports
+              each figure.
             </p>
           </div>
           <div className="reporting-list">
