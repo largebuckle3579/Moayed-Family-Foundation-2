@@ -1,0 +1,90 @@
+[
+  {
+    "id": "2019-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2019,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 6,
+    "description": "Six confidential assistance records supported short-term housing needs beginning in 2019. Names and personal details are withheld to protect recipient privacy."
+  },
+  {
+    "id": "2019-legal-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Legal assistance",
+    "awardYear": 2019,
+    "focusArea": "Essential services & navigation",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported legal-service needs in 2019. Names and personal details are withheld to protect recipient privacy."
+  },
+  {
+    "id": "2020-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2020,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 7,
+    "description": "Seven confidential assistance records supported short-term housing needs beginning in 2020."
+  },
+  {
+    "id": "2021-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2021,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported short-term housing needs beginning in 2021."
+  },
+  {
+    "id": "2022-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2022,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported short-term housing needs beginning in 2022."
+  },
+  {
+    "id": "2023-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2023,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported short-term housing needs beginning in 2023."
+  },
+  {
+    "id": "2024-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2024,
+    "focusArea": "Housing & basic stability",
+    "location": "California",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported short-term housing needs beginning in 2024."
+  },
+  {
+    "id": "2025-housing-assistance",
+    "organization": "Direct assistance recipients (names withheld)",
+    "project": "Short-term housing support",
+    "awardYear": 2025,
+    "focusArea": "Housing & basic stability",
+    "location": "Virginia",
+    "fundingCategory": "Direct assistance",
+    "recordCount": 2,
+    "description": "Two confidential assistance records supported short-term housing needs beginning in 2025."
+  }
+]

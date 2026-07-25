@@ -4,6 +4,7 @@ const navigation = [
   { href: "/about", label: "About" },
   { href: "/what-we-do", label: "What we do" },
   { href: "/impact", label: "Our impact" },
+  { href: "/grants", label: "Grants" },
   { href: "/get-involved", label: "Get involved" },
   { href: "/contact", label: "Contact" },
 ];

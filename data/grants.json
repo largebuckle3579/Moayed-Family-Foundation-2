@@ -1,0 +1,131 @@
+{
+  "programName": "Moayed Family Foundation Organizational Grants",
+  "programStatus": "Grant cycle in development",
+  "lastUpdated": "2026-07-25",
+  "notice": "The Foundation is developing its first formal organizational grant cycle. The framework below is intended to help nonprofit organizations prepare, but dates, award sizes, and final requirements may be refined before an application window opens.",
+  "serviceArea": "San Francisco Bay Area",
+  "targetPopulation": "Refugee and immigrant families",
+  "eligibilityRequirements": [
+    "Be recognized by the IRS as a 501(c)(3) public charity, or apply through an eligible nonprofit fiscal sponsor.",
+    "Propose work serving refugee or immigrant families, with a primary emphasis on the San Francisco Bay Area.",
+    "Request support for a charitable program aligned with at least one published funding priority.",
+    "Provide complete organizational, project, budget, timeline, and contact information.",
+    "Agree to use any award for the approved charitable purpose and provide reasonable progress information."
+  ],
+  "fundingPriorities": [
+    {
+      "id": "housing",
+      "label": "Housing & basic stability",
+      "description": "Short-term housing support, food access, and practical resources that help families establish a secure starting point."
+    },
+    {
+      "id": "education",
+      "label": "Language & education",
+      "description": "English learning, school navigation, college access, and educational pathways for children and adults."
+    },
+    {
+      "id": "workforce",
+      "label": "Workforce & economic mobility",
+      "description": "Job readiness, vocational training, professional mentorship, certification, and pathways to stable employment."
+    },
+    {
+      "id": "services",
+      "label": "Essential services & navigation",
+      "description": "Trusted navigation, qualified referrals, and support understanding unfamiliar systems and documents."
+    },
+    {
+      "id": "wellbeing",
+      "label": "Wellbeing & mental health",
+      "description": "Culturally responsive mental health, trauma-informed care, and family-centered wellbeing support."
+    },
+    {
+      "id": "belonging",
+      "label": "Community belonging",
+      "description": "Community connection, cross-cultural understanding, mentorship, and welcoming local networks."
+    }
+  ],
+  "requiredMaterials": [
+    "IRS determination letter or fiscal sponsorship documentation",
+    "Project narrative and population served",
+    "Project budget and requested amount",
+    "Current organizational operating budget",
+    "Project timeline with key activities",
+    "Most recent financial statements available",
+    "Primary contact and organizational website, if available"
+  ],
+  "reviewProcess": [
+    {
+      "step": "01",
+      "title": "Completeness check",
+      "description": "Staff checks that the inquiry and required materials are complete enough for review."
+    },
+    {
+      "step": "02",
+      "title": "Eligibility & mission screen",
+      "description": "The request is reviewed for nonprofit status, geographic fit, population served, and alignment with funding priorities."
+    },
+    {
+      "step": "03",
+      "title": "Program review",
+      "description": "Reviewers consider the proposed need, approach, feasibility, budget, timeline, and potential benefit."
+    },
+    {
+      "step": "04",
+      "title": "Clarification, if needed",
+      "description": "The Foundation may request additional information or a brief conversation before making a decision."
+    },
+    {
+      "step": "05",
+      "title": "Decision notice",
+      "description": "Applicants receive a written decision after the review period. Submission does not guarantee funding."
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "next-cycle",
+      "cycle": "Next organizational grant cycle",
+      "applicationOpen": null,
+      "applicationClose": null,
+      "decisionDate": null,
+      "fundingStart": null,
+      "fundingEnd": null,
+      "note": "Dates will be announced after the Foundation confirms the first formal grant cycle."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are applications open now?",
+      "answer": "Not yet. The Foundation is preparing its first formal organizational grant cycle. The inquiry form can be used to introduce your organization and project while dates are being finalized."
+    },
+    {
+      "question": "What size grants are available?",
+      "answer": "A minimum and maximum award size have not yet been published. Organizations may state the amount needed, and the request will be considered in context if a grant cycle is open."
+    },
+    {
+      "question": "Can an organization without 501(c)(3) status apply?",
+      "answer": "An organization may appear eligible if it has an established eligible nonprofit fiscal sponsor. Fiscal sponsorship details will be requested during review."
+    },
+    {
+      "question": "Do you fund individuals through this application?",
+      "answer": "No. This inquiry is designed for nonprofit organizations and fiscally sponsored charitable projects. Individuals seeking information about direct support should contact the Foundation."
+    },
+    {
+      "question": "Does an eligible questionnaire result guarantee funding?",
+      "answer": "No. The questionnaire is an initial alignment check only. Eligibility, review, available funds, and final approval all affect funding decisions."
+    },
+    {
+      "question": "Can we submit more than one project?",
+      "answer": "Submit one inquiry per project. The Foundation may ask an organization to prioritize requests during review."
+    },
+    {
+      "question": "How are supporting documents protected?",
+      "answer": "Documents are sent directly to private server-side storage and are not placed in the public website files. Do not upload Social Security numbers, passports, bank details, or other unnecessary sensitive information."
+    }
+  ],
+  "uploadRules": {
+    "acceptedExtensions": [".pdf", ".doc", ".docx"],
+    "maxFiles": 3,
+    "maxFileSizeMb": 5,
+    "maxTotalSizeMb": 10
+  }
+}
