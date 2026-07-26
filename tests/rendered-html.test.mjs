@@ -43,6 +43,8 @@ test("server-renders the additional site pages", async () => {
     "/about",
     "/what-we-do",
     "/impact",
+    "/transparency",
+    "/languages",
     "/grants",
     "/grants/eligibility",
     "/grants/apply",
@@ -54,6 +56,36 @@ test("server-renders the additional site pages", async () => {
     const response = await render(path);
     assert.equal(response.status, 200, path);
   }
+});
+
+test("contact, transparency, story, and language access render accurately", async () => {
+  const [contactResponse, transparencyResponse, impactResponse, languageResponse] =
+    await Promise.all([
+      render("/contact"),
+      render("/transparency"),
+      render("/impact"),
+      render("/languages"),
+    ]);
+  const [contact, transparency, impact, languages] = await Promise.all([
+    contactResponse.text(),
+    transparencyResponse.text(),
+    impactResponse.text(),
+    languageResponse.text(),
+  ]);
+
+  assert.match(contact, /Ali Moayed/);
+  assert.match(contact, /alimoayed@msn\.com/);
+  assert.match(contact, /\(408\) 515-4699/);
+  assert.doesNotMatch(contact, /armanmoayed40|gamil\.com/);
+  assert.match(transparency, /83-1724909/);
+  assert.match(transparency, /Recipient consent/);
+  assert.match(transparency, /does not sell applicant information/i);
+  assert.match(impact, /Simran B\./);
+  assert.doesNotMatch(impact, /Simran Bakhishov/);
+  assert.match(languages, /Azərbaycanca/);
+  assert.match(languages, /فارسی/);
+  assert.match(languages, /Русский/);
+  assert.match(languages, /forms\.gle\/jQcQQK9cuYSJDhFs6/);
 });
 
 test("starter preview code and dependency are removed", async () => {

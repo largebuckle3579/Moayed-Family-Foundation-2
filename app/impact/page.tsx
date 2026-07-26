@@ -152,6 +152,27 @@ export default function ImpactPage() {
       </section>
 
       <section className="content-section content-section-white">
+        <div className="section-shell recipient-story">
+          <div>
+            <p className="section-label">Recipient perspective</p>
+            <h2>A smoother transition and a sense of support.</h2>
+          </div>
+          <figure>
+            <blockquote>
+              Simran shared that he was very happy with the support he received
+              and felt that the entire process went smoothly. He credited the
+              Moayed Family Foundation with helping make his transition to the
+              United States easier and encouraged the Foundation to continue
+              its work.
+            </blockquote>
+            <figcaption>
+              Simran B. <span>Foundation recipient</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="content-section content-section-white">
         <div className="section-shell public-record-layout">
           <div>
             <p className="section-label">Public filing context</p>
@@ -215,7 +236,7 @@ export default function ImpactPage() {
       <CallToAction
         eyebrow="Grow with us"
         title="Help build the next chapter of this work."
-        text="Community partners, volunteers, and supporters can help turn the Foundation's program direction into measurable progress."
+        text="Community partners, volunteers, and supporters can help expand the Foundation's practical assistance and measurable progress."
         primaryLabel="Get involved"
         primaryHref="/get-involved"
         secondaryLabel="Contact us"

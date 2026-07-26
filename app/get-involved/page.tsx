@@ -26,7 +26,7 @@ const waysToHelp = [
   {
     number: "04",
     title: "Support the work",
-    text: "Financial support can help turn program plans into practical resources. Until online giving is available, contact us for current donation options.",
+    text: "Financial support helps sustain practical assistance and expand available resources. Until online giving is available, contact us for current donation options.",
   },
 ];
 
@@ -45,10 +45,10 @@ export default function GetInvolvedPage() {
           <div>
             <h2>There is more than one way to make a difference.</h2>
             <p className="large-copy">
-              The Foundation&apos;s program plan depends on people willing to
-              share practical skills, trusted referrals, and community access.
-              Tell us what you can offer, and we will explore whether it fits the
-              work as it develops.
+              The Foundation&apos;s work depends on people willing to share
+              practical skills, trusted referrals, and community access. Tell
+              us what you can offer, and we will explore where it can be most
+              useful.
             </p>
           </div>
         </div>

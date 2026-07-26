@@ -12,7 +12,7 @@ const programs = [
   {
     kicker: "Immediate needs",
     title: "Housing & basic stability",
-    text: "A secure starting point makes every later step possible. The Foundation's program plan includes short-term housing and meal assistance for families as they work toward greater stability.",
+    text: "A secure starting point makes every later step possible. The Foundation offers short-term housing and essential-needs assistance as individuals and families work toward greater stability.",
     items: ["Short-term housing support", "Meal assistance", "Connections to practical resources"],
   },
   {
@@ -29,7 +29,7 @@ const programs = [
   {
     kicker: "Economic mobility",
     title: "Work, skills & independence",
-    text: "The Foundation aims to connect adults with practical training, experienced mentors, certification pathways, and job-readiness support.",
+    text: "The Foundation connects adults with practical training, experienced mentors, certification pathways, and job-readiness support when suitable resources are available.",
     items: [
       "Vocational skills training",
       "Volunteer professional mentorship",
@@ -51,7 +51,7 @@ const programs = [
   {
     kicker: "Whole-person support",
     title: "Wellbeing & mental health",
-    text: "Families may arrive after disruption, loss, or trauma. The Foundation's program plan recognizes emotional wellbeing as part of rebuilding.",
+    text: "Families may arrive after disruption, loss, or trauma. The Foundation recognizes emotional wellbeing as part of rebuilding and can help connect applicants with qualified support.",
     items: [
       "Connections to qualified mental health professionals",
       "Respectful, family-centered support",
@@ -89,7 +89,10 @@ export default function WhatWeDoPage() {
               Housing, language, education, employment, documentation, and
               wellbeing are connected. Progress in one area can unlock movement
               in another, so the Foundation&apos;s plan looks at the whole
-              journey instead of a single moment.
+              journey instead of a single moment. Assistance may be provided
+              through direct financial support, trusted referrals, or
+              volunteer expertise, depending on the need and available
+              resources.
             </p>
           </div>
         </div>
@@ -117,18 +120,21 @@ export default function WhatWeDoPage() {
       <section className="content-section content-section-white">
         <div className="section-shell note-card">
           <div>
-            <p className="section-label section-label-light">A clear distinction</p>
-            <h2>Program direction, shared honestly.</h2>
+            <p className="section-label section-label-light">Service availability</p>
+            <h2>Active areas of assistance, matched to each need.</h2>
           </div>
           <div>
             <p>
-              These focus areas come from the Foundation&apos;s organizing
-              program plan. As active services, schedules, and community
-              partnerships are confirmed, we will publish those details here.
+              The Foundation accepts requests across all of these service
+              areas. The exact form and timing of assistance depend on the
+              applicant&apos;s circumstances, the resources available, and the
+              decisions made for each award cycle.
             </p>
             <p>
-              If you are seeking support today, contact the Foundation directly
-              so we can share the most current information.
+              Individuals seeking support should review the current award
+              program and submit the official application. Organizations may
+              contact the Foundation about referrals, professional services,
+              or community partnerships.
             </p>
           </div>
         </div>

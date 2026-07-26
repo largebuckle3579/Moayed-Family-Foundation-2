@@ -66,6 +66,7 @@ const organizationData = {
   description:
     "A nonprofit foundation supporting refugee and immigrant families in the San Francisco Bay Area.",
   email: "infomoayedfamilyfoundation@gmail.com",
+  telephone: "+1-408-515-4699",
   areaServed: {
     "@type": "AdministrativeArea",
     name: "San Francisco Bay Area",

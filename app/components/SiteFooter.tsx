@@ -5,6 +5,8 @@ const footerLinks = [
   { href: "/what-we-do", label: "What we do" },
   { href: "/impact", label: "Our impact" },
   { href: "/grants", label: "Grants" },
+  { href: "/transparency", label: "Transparency & privacy" },
+  { href: "/languages", label: "Language access" },
   { href: "/get-involved", label: "Get involved" },
   { href: "/contact", label: "Contact" },
   { href: "mailto:infomoayedfamilyfoundation@gmail.com?subject=Donation%20Inquiry", label: "Donate" },
@@ -39,7 +41,9 @@ export function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Moayed Family Foundation, Inc.</p>
-          <p>Serving the San Francisco Bay Area</p>
+          <p>
+            EIN 83-1724909 · Serving the San Francisco Bay Area
+          </p>
         </div>
       </div>
     </footer>

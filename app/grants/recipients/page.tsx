@@ -33,6 +33,15 @@ export default function GrantRecipientsPage() {
             private information.
           </p>
         </div>
+        <div className="section-shell consent-note">
+          <strong>Recipient privacy standard</strong>
+          <p>
+            The Foundation&apos;s policy is to publish names and personal
+            stories only with informed permission. Consent is optional, does
+            not affect eligibility or funding, and may be withdrawn for future
+            publication by contacting the Foundation.
+          </p>
+        </div>
       </section>
       <section className="content-section">
         <div className="section-shell">

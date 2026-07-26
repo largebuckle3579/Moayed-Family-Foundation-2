@@ -42,11 +42,12 @@ export default function ContactPage() {
             </article>
             <article className="contact-card">
               <span className="mini-label">Direct contact</span>
-              <h3>Arman Moayed</h3>
+              <h3>Ali Moayed</h3>
               <p>For a direct conversation about the Foundation and its work.</p>
-              <a href="mailto:armanmoayed40@gamil.com">
-                armanmoayed40@gamil.com
+              <a href="mailto:alimoayed@msn.com">
+                alimoayed@msn.com
               </a>
+              <a href="tel:+14085154699">(408) 515-4699</a>
             </article>
           </div>
           <p className="contact-note">
@@ -64,8 +65,8 @@ export default function ContactPage() {
           </div>
           <div>
             <p>
-              The Foundation&apos;s organizing program plan is centered on
-              refugee and immigrant families in the Bay Area.
+              The Foundation&apos;s programs are centered on refugee and
+              immigrant individuals and families in the Bay Area.
             </p>
             <p>
               Current service availability and partnership details may change

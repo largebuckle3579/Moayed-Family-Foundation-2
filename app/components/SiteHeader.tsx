@@ -6,6 +6,7 @@ const navigation = [
   { href: "/impact", label: "Our impact" },
   { href: "/grants", label: "Grants" },
   { href: "/get-involved", label: "Get involved" },
+  { href: "/languages", label: "Languages" },
   { href: "/contact", label: "Contact" },
 ];
 
